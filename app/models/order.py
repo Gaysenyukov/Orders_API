@@ -1,10 +1,35 @@
-from pydantic import BaseModel, Field
+from sqlalchemy import Integer, String
+from sqlalchemy.orm import Mapped, mapped_column
 
-class OrderCreate(BaseModel):
-    article: str = Field(..., examples=['DT-1576'])
-    brand: str = Field(..., examples=['Grass'])
-    quantity: int = Field(..., gt=0, examples=[2])
+from app.models.base import Base
 
-class Order(OrderCreate):
-    id: int
-    status: str = Field(..., default="created", examples=["created"])
+
+class OrderORM(Base):
+    __tablename__ = "orders"
+
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+        autoincrement=True,
+    )
+
+    article: Mapped[str] = mapped_column(
+        String,
+        nullable=False,
+    )
+
+    brand: Mapped[str] = mapped_column(
+        String,
+        nullable=False,
+    )
+
+    quantity: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+    )
+
+    status: Mapped[str] = mapped_column(
+        String,
+        nullable=False,
+        default="created",
+    )
