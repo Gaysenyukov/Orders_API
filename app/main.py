@@ -1,15 +1,25 @@
-from typing import List
-
+from app.db import engine
+from app.db import get_session
+from app.models.base import Base
+from app.models.order import OrderORM
+from app.schemas.order import OrderCreate, OrderOut
+from contextlib import asynccontextmanager
+from datetime import datetime
 from fastapi import FastAPI, HTTPException, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
-
-from app.db import get_session
-from app.models.order import OrderORM
-from app.schemas.order import OrderCreate, OrderOut
+from typing import List
 
 
-app = FastAPI(title="Orders API", version="0.1.0")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Действия при старте
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    yield
+    # Действия при выключении (если нужны)
+
+app = FastAPI(title="Orders API", lifespan=lifespan)
 
 
 @app.get("/health")
@@ -27,18 +37,13 @@ async def create_order(
         brand=order.brand,
         quantity=order.quantity,
         status="created",
+        created_at=datetime.now()
     )
     session.add(obj)
     await session.commit()
     await session.refresh(obj)
 
-    return OrderOut(
-        id=obj.id,
-        article=obj.article,
-        brand=obj.brand,
-        quantity=obj.quantity,
-        status=obj.status,
-    )
+    return obj
 
 
 @app.get("/orders/{order_id}", response_model=OrderOut)

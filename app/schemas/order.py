@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field
-
+from datetime import datetime
+from typing import Optional
 
 class OrderCreate(BaseModel):
     article: str = Field(..., examples=["DT-1576"])
@@ -10,3 +11,4 @@ class OrderCreate(BaseModel):
 class OrderOut(OrderCreate):
     id: int
     status: str = Field(default="created", examples=["created"])
+    created_at: Optional[datetime] = None
