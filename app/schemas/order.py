@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 from datetime import datetime
 from typing import Optional
 
@@ -11,4 +11,3 @@ class OrderCreate(BaseModel):
 class OrderOut(OrderCreate):
     id: int
     status: str = Field(default="created", examples=["created"])
-    created_at: Optional[datetime] = None

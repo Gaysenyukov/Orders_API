@@ -35,7 +35,3 @@ class OrderORM(Base):
         nullable=False,
         default="created",
     )
-
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime, server_default=func.now()
-    )
