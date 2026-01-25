@@ -4,17 +4,17 @@ Orders API
 Спроектирован как надежный фундамент для интернет-магазинов или систем складского учета автозапчастей.
 
 ## Ключевые особенности
-* **Async Stack:** Полностью асинхронная архитектура для эффективной работы под нагрузкой.
-* **Auto-Documentation:** Интерактивная документация Swagger и ReDoc доступна сразу после запуска по адресу `/docs`.
-* **Data Integrity:** Строгая валидация входящих данных с использованием Pydantic v2.
-* **Database Migrations:** Удобное управление схемой базы данных через Alembic.
-* **Containerization:** Проект полностью готов к развертыванию в изолированных средах через Docker.
+- **Async Stack:** Полностью асинхронная архитектура для эффективной работы под нагрузкой.
+- **Auto-Documentation:** Интерактивная документация Swagger и ReDoc доступна сразу после запуска по адресу `/docs`.
+- **Data Integrity:** Строгая валидация входящих данных с использованием Pydantic v2.
+- **Database Migrations:** Удобное управление схемой базы данных через Alembic.
+- **Containerization:** Проект полностью готов к развертыванию в изолированных средах через Docker.
 
 ## Стек технологий
-* **Core:** Python 3.12, FastAPI, Uvicorn.
-* **ORM & DB:** SQLAlchemy (Async), SQLite (с возможностью быстрого переключения на PostgreSQL/MySQL), Alembic.
-* **Validation:** Pydantic v2.
-* **DevOps:** Docker, Docker Compose.
+- **Core:** Python 3.12, FastAPI, Uvicorn.
+- **ORM & DB:** SQLAlchemy (Async), SQLite (с возможностью быстрого переключения на PostgreSQL/MySQL), Alembic.
+- **Validation:** Pydantic v2.
+- **DevOps:** Docker, Docker Compose.
 
 ## Экосистема
 Данный сервис является частью микросервисной архитектуры и предоставляет API для клиентских приложений. 
